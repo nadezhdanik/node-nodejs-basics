@@ -1,22 +1,15 @@
 import path from "node:path";
-import { writeFile, access } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 
-const filePath = path.join(process.cwd(), "src", "fs", "files", "fresh.txt");
+const filePath = path.join(import.meta.dirname, "files", "fresh.txt");
+const text = "I am fresh and young";
+const errorMessage = "FS operation failed";
 
 const create = async () => {
   try {
-    await access(filePath);
-    throw new Error();
-  } catch (err) {
-    if (err.code === "ENOENT") {
-      try {
-        await writeFile(filePath, "I am fresh and young");
-      } catch (err) {
-        throw new Error(err.message);
-      }
-    } else {
-      throw new Error("FS operation failed");
-    }
+    await writeFile(filePath, text, { flag: "wx" });
+  } catch {
+    throw new Error(errorMessage);
   }
 };
 
