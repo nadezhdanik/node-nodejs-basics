@@ -1,6 +1,8 @@
-const spawnChildProcess = async (args) => {
-  // Write your code here
-};
+import path from "node:path";
+import { fork } from "node:child_process";
 
-// Put your arguments in function call to test this functionality
-spawnChildProcess( /* [someArgument1, someArgument2, ...] */);
+const scriptPath = path.join(import.meta.dirname, "files", "script.js");
+
+const spawnChildProcess = async (args) => fork(scriptPath, args);
+
+spawnChildProcess(["arg1", "arg2", "arg3"]);
